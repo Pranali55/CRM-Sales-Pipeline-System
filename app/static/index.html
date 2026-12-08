@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM & Sales Pipeline</title><link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div><h1>SalesFlow CRM</h1><p>Manage relationships. Close deals.</p></div><button id="logout" class="secondary hidden">Log out</button></header>
+<main>
+<section id="auth-panel" class="panel auth">
+  <div><h2>Welcome back</h2><p>Sign in or create your workspace account.</p></div>
+  <div class="auth-grid">
+    <form id="login-form"><h3>Sign in</h3><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+    <form id="register-form"><h3>Create account</h3><input name="full_name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="8" placeholder="Password (8+ characters)" required><button>Create account</button></form>
+  </div><p id="auth-message" class="message"></p>
+</section>
+<section id="app-panel" class="hidden">
+  <div class="metrics">
+    <article class="metric"><span>Total leads</span><strong id="total-leads">0</strong></article>
+    <article class="metric"><span>Open pipeline</span><strong id="pipeline-value">₹0</strong></article>
+    <article class="metric"><span>Won revenue</span><strong id="won-value">₹0</strong></article>
+  </div>
+  <div class="layout">
+    <section class="panel"><div class="section-title"><div><h2>Lead pipeline</h2><p>Track prospects from first contact to close.</p></div><button id="refresh">Refresh</button></div>
+      <div class="filters"><input id="search" placeholder="Search company, contact or email"><select id="status-filter"><option value="">All stages</option><option>new</option><option>contacted</option><option>qualified</option><option>proposal</option><option>negotiation</option><option>won</option><option>lost</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Company / Contact</th><th>Stage</th><th>Deal value</th><th>Close date</th><th>Actions</th></tr></thead><tbody id="lead-rows"></tbody></table></div>
+    </section>
+    <section class="panel"><h2>Add a lead</h2><form id="lead-form" class="stack">
+      <input name="company" placeholder="Company name" required><input name="contact_name" placeholder="Contact person" required>
+      <input name="email" type="email" placeholder="Contact email" required><input name="phone" placeholder="Phone (optional)">
+      <div class="two"><input name="source" placeholder="Lead source" value="Website"><input name="deal_value" type="number" min="0" step="0.01" placeholder="Deal value" value="0"></div>
+      <select name="status"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="proposal">Proposal</option><option value="negotiation">Negotiation</option><option value="won">Won</option><option value="lost">Lost</option></select>
+      <input name="expected_close_date" type="date"><textarea name="notes" placeholder="Notes"></textarea><button>Add lead</button>
+    </form><p id="lead-message" class="message"></p></section>
+  </div>
+  <section class="panel chart-panel"><div><h2>Pipeline by stage</h2><p>Lead distribution across your sales funnel.</p></div><div class="chart-box"><canvas id="pipeline-chart"></canvas></div></section>
+</section>
+</main><script src="/static/app.js"></script>
+</body></html>
