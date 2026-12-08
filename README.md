@@ -122,30 +122,11 @@ All lead, activity and dashboard endpoints require `Authorization: Bearer <token
 4. Use **Next stage** to move a lead through the sales funnel.
 5. Open `/docs` to demonstrate the API and add a follow-up activity.
 
-## GitHub upload
 
-Create an empty GitHub repository named `CRM-Sales-Pipeline-System`, then run from this project folder:
 
-```powershell
-git init
-git add .
-git commit -m "Initial commit: CRM and Sales Pipeline System"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/CRM-Sales-Pipeline-System.git
-git push -u origin main
-```
 
-Repository description:
 
-> Full-stack CRM and Sales Pipeline application built with FastAPI, PostgreSQL and JavaScript. Includes JWT authentication, lead management, deal tracking, activity history, sales dashboards and REST APIs.
 
-## Resume bullet points
-
-**CRM & Sales Pipeline System | Python, FastAPI, PostgreSQL**
-- Built a full-stack CRM application with secure JWT authentication and user-scoped lead management.
-- Developed REST APIs for lead lifecycle management, sales activities, search and pipeline filtering using FastAPI and SQLAlchemy.
-- Implemented sales dashboards to track open pipeline value, won revenue and lead distribution by stage.
-- Added PostgreSQL persistence, Docker-based local deployment and automated API tests with Pytest.
 
 ## Important production-hardening work
 
